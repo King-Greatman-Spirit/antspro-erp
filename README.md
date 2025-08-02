@@ -172,5 +172,5 @@ git push -u origin main
 ---
 
 **License:** MIT  
-**Author:** King-Greatman-Spirit
+**Author:** [King-Greatman-Spirit](https://github.com/King-Greatman-Spirit/)
 ```
