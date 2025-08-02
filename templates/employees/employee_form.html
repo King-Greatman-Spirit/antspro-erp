@@ -1,0 +1,19 @@
+<!-- templates/employees/employee_form.html -->
+{% extends 'base.html' %}
+{% block title %}Add/Edit Employee{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h4>{{ form.instance.pk|yesno:"Edit Employee,Add New Employee" }}</h4>
+    </div>
+    <div class="card-body">
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-success">Save</button>
+            <a href="{% url 'employee_list' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

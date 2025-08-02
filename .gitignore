@@ -1,0 +1,72 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django migrations
+*/migrations/
+!*/migrations/__init__.py
+
+# Environment variables
+.env
+
+# SQLite database (if used locally)
+*.sqlite3
+
+# macOS system files
+.DS_Store
+
+# VSCode settings (optional)
+.vscode/
+
+# PyCharm settings (optional)
+.idea/
+
+# Logs
+*.log
+
+# Media & Static files (if generated locally)
+media/
+staticfiles/
+
+# Virtual environment
+venv/
+env/
+ENV/
+
+# Coverage reports
+htmlcov/
+.coverage
+.coverage.*
+
+# pytest cache
+.pytest_cache/
+
+# mypy cache
+.mypy_cache/
+
+# pip-tools
+*.txt~
+
+# Docker
+*.pid
+*.seed
+*.bak
+*.swp
+
+# Ignore compiled translations
+*.mo
+
+# Ignore local settings override (optional)
+local_settings.py
+
+# Ignore node_modules if using JS frontends later
+node_modules/
+
+# Ignore build artifacts
+build/
+dist/
+*.egg-info/
+
+# Ignore Docker volumes and overlay files
+docker-volume/

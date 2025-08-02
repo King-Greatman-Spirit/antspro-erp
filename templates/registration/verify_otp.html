@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="container mt-5" style="max-width: 500px;">
+  <h2 class="text-center mb-3">🔐 Email Verification</h2>
+  <p class="text-center text-muted">
+    Enter the 6-digit OTP sent to your email. This code will expire in 
+    <span id="countdown" class="fw-bold fs-2 text-danger">10:00</span>.
+  </p>
+
+  {% include 'includes/alerts.html' %}
+
+  <form method="POST" class="mt-4">
+    {% csrf_token %}
+    <div class="mb-3">
+      {{ form.otp.label_tag }}
+      {{ form.otp }}
+    </div>
+    <button type="submit" class="btn btn-success w-100 mt-2">Verify OTP</button>
+  </form>
+
+  <div class="mt-3 text-center">
+    <small class="text-muted">Didn’t receive the OTP? <a href="{% url 'register' %}">Register again</a>.</small>
+  </div>
+</div>
+
+<script>
+  // 5 minutes = 300 seconds
+let countdownTime = 300; // 10 minutes in seconds
+const countdownElement = document.getElementById('countdown');
+
+// Add blinking animation
+countdownElement.style.animation = "blinker 1s linear infinite";
+
+function updateCountdown() {
+  if (countdownTime <= 0) {
+    clearInterval(timer);
+    countdownElement.textContent = "Expired";
+    countdownElement.classList.remove("text-danger");
+    countdownElement.classList.add("text-muted");
+    countdownElement.style.animation = "none"; // stop blinking
+    return;
+  }
+
+  const minutes = Math.floor(countdownTime / 60);
+  const seconds = countdownTime % 60;
+  countdownElement.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+  countdownTime--;
+}
+
+// Start countdown every second
+const timer = setInterval(updateCountdown, 1000);
+updateCountdown();
+</script>
+
+<style>
+@keyframes blinker {
+  50% { opacity: 0; }
+}
+</style>
+{% endblock %}

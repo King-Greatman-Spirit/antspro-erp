@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Employee Details{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        <h4>Employee Details</h4>
+    </div>
+    <div class="card-body">
+        <p><strong>Full Name:</strong> {{ employee.user.username }}</p>
+        <p><strong>Department:</strong> {{ employee.department }}</p>
+        <p><strong>Position:</strong> {{ employee.position }}</p>
+        <p><strong>Date Hired:</strong> {{ employee.date_hired }}</p>
+        <p><strong>Email:</strong> {{ employee.user.email }}</p>
+    </div>
+</div>
+<a href="{% url 'employee_list' %}" class="btn btn-secondary mt-3">Back to List</a>
+{% endblock %}

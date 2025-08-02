@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Welcome to AntsPro{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-4 fw-bold">Welcome to AntsPro ERP</h1>
+    <p class="lead">An intelligent environment for your HR, Operations, Payroll, and Helpdesk teams.</p>
+
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-3 mb-3">
+            <a href="{% url 'login' %}?dept=hr" class="btn btn-lg btn-outline-primary w-100">Human Resource</a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="{% url 'login' %}?dept=ops" class="btn btn-lg btn-outline-success w-100">Operations</a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="{% url 'login' %}?dept=payroll" class="btn btn-lg btn-outline-info w-100">Payroll</a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="{% url 'login' %}?dept=helpdesk" class="btn btn-lg btn-outline-warning w-100">Helpdesk</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
