@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const icon = document.getElementById('darkModeIcon');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-    // Check saved theme or system preference
+    // Load saved theme or system default
     const currentTheme = localStorage.getItem('theme') || (prefersDark ? 'dark' : 'light');
     setTheme(currentTheme);
 
@@ -15,12 +15,12 @@ document.addEventListener('DOMContentLoaded', function () {
     function setTheme(theme) {
         if (theme === 'dark') {
             document.body.classList.add('dark-mode');
-            icon.classList.remove('bi-moon-fill');
-            icon.classList.add('bi-sun-fill');
+            icon.classList.remove('fa-sun');
+            icon.classList.add('fa-moon');
         } else {
             document.body.classList.remove('dark-mode');
-            icon.classList.remove('bi-sun-fill');
-            icon.classList.add('bi-moon-fill');
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
         }
         localStorage.setItem('theme', theme);
     }
@@ -48,3 +48,4 @@ function updateCountdown() {
 
 const timer = setInterval(updateCountdown, 1000);
 updateCountdown();
+

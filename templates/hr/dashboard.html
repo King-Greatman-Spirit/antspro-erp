@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex">
+
+  {% include 'includes/sidebar.html' %}
+
+  <div class="flex-grow-1">
+    <!-- Sub-navbar -->
+    <nav class="navbar navbar-expand navbar-light bg-white border-bottom shadow-sm px-4">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link active" href="#">Completed (Archive)</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Pending HR Approval</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Pending Mgrs. Approval</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Pending Authorization</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Staff Lists</a></li>
+      </ul>
+    </nav>
+
+    <div class="container-fluid p-4">
+      <h2 class="mb-4">HR Department - Staff List</h2>
+      <table class="table table-striped table-hover table-bordered shadow-sm">
+        <thead class="table-dark">
+          <tr>
+            <th>No</th>
+            <th>Staff Names</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Designation</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for employee in employees %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ employee.name }}</td>
+            <td>{{ employee.email }}</td>
+            <td>{{ employee.phone }}</td>
+            <td><strong>{{ employee.designation }}</strong></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

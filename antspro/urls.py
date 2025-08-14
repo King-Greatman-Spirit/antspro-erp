@@ -10,7 +10,7 @@ urlpatterns = [
     path('accounts/', include('accounts.urls')),
 
     # Modules
-    path('employees/', include('employees.urls')),
+    path('hr/', include('employees.urls', namespace='hr')),
     # path('payroll/', include('payroll.urls')),
     # path('leave/', include('leave.urls')),
     # path('operations/', include('operations.urls')),

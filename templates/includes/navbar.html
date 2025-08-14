@@ -1,64 +1,92 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="{% url 'core:home' %}">AntsPro ERP</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+{% if request.path|slice:"0:4" == '/hr' %}
+  <!-- HR Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="{% url 'hr:dashboard' %}">HR Dashboard</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-    <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
-      <ul class="navbar-nav ms-auto">
-        {% if user.is_authenticated %}
+      <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
           <li class="nav-item">
-            <a class="nav-link" href="{% url 'employee_list' %}">Employees</a>
+            <a class="nav-link" href="{% url 'hr:employees' %}">Employees</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#">{{ user.username }} ({{ user.role|upper }})</a>
+            <a class="nav-link" href="#">
+              <i class="bi bi-person-circle fs-5 me-1"></i>{{ user.username }} ({{ user.role|upper }})
+            </a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="{% url 'logout' %}">Logout</a>
           </li>
-        {% else %}
-          <!-- Environment Dropdown -->
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-              Environment
-            </a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="{% url 'login' %}?dept=hr">Human Resource</a></li>
-              <li><a class="dropdown-item" href="{% url 'login' %}?dept=ops">Operations</a></li>
-            </ul>
-          </li>
-
-          <!-- Blog Dropdown -->
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-              Blog
-            </a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="{% url 'login' %}">HSE</a></li>
-              <li><a class="dropdown-item" href="{% url 'login' %}">QA/QC</a></li>
-            </ul>
-          </li>
-
-          <!-- Static Links -->
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'login' %}">SAP</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'login' %}">Vendors</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'login' %}">Helpdesk</a>
-          </li>
-        {% endif %}
-      </ul>
-
-      <!-- Dark Mode Icon Toggle -->
-      <div class="d-flex align-items-center ms-3">
-        <button id="darkModeToggle" class="btn btn-outline-light" aria-label="Toggle dark mode">
-          <i id="darkModeIcon" class="bi bi-moon-fill fs-5"></i>
-        </button>
+        </ul>
       </div>
     </div>
-  </div>
-</nav>
+  </nav>
+{% else %}
+  <!-- Generic Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="{% url 'core:home' %}">AntsPro ERP</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          {% if user.is_authenticated %}
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'hr:employee_list' %}">Employees</a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="#">
+              <i class="fas fa-user-circle me-1"></i>{{ user.username }} ({{ user.role|upper }})
+            </a>
+          </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'logout' %}">Logout</a>
+            </li>
+          {% else %}
+            <!-- Environment Dropdown -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                Environment
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="{% url 'login' %}?dept=hr">Human Resource</a></li>
+                <li><a class="dropdown-item" href="{% url 'login' %}?dept=ops">Operations</a></li>
+              </ul>
+            </li>
+            <!-- Blog Dropdown -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                Blog
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="{% url 'login' %}">HSE</a></li>
+                <li><a class="dropdown-item" href="{% url 'login' %}">QA/QC</a></li>
+              </ul>
+            </li>
+            <!-- Static Links -->
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'login' %}">SAP</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'login' %}">Vendors</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'login' %}">Helpdesk</a>
+            </li>
+          {% endif %}
+        </ul>
+        <!-- Dark Mode Icon Toggle -->
+        <div class="d-flex align-items-center ms-3">
+          <button id="darkModeToggle" class="btn btn-outline-light" aria-label="Toggle dark mode">
+            <i id="darkModeIcon" class="fas fa-sun mode-icon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+{% endif %}

@@ -84,8 +84,8 @@ def login_view(request):
             user = form.get_user()
             login(request, user)
 
-            if user.role == 'HR':
-                return redirect('employees:employee_list')
+            if user.role == 'hr':
+                return redirect('hr:dashboard')
             elif user.role == 'PAYROLL':
                 return redirect('payroll:dashboard')
             elif user.role == 'HELPDESK':
@@ -93,7 +93,7 @@ def login_view(request):
             elif user.role == 'OPS':
                 return redirect('operations:project_list')
             else:
-                return redirect('core:dashboard')
+                return redirect('hr:dashboard')
         else:
             messages.error(request, 'Invalid login credentials')
     else:

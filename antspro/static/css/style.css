@@ -148,3 +148,47 @@ cursor: pointer;
 background: none;
 border: none;
 }
+
+/* Scroll-to-top button style */
+#scrollTopBtn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 999;
+    /* background-color: #00005b; */
+    background: linear-gradient(180deg, #1e3a8a, #2563eb, #3b82f6);
+    color: white;
+    border: none;
+    outline: none;
+    padding: 12px 15px;
+    border-radius: 50%;
+    /* font-size: 20px; */
+    font-size: 1.5rem; /* bigger icon */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+#scrollTopBtn.show {
+    opacity: 1;
+    visibility: visible;
+}
+#scrollTopBtn:hover {
+    background-color: #f5a63f;
+    color: white;
+}
+
+/* Style for the dark/light mode toggle icon */
+.mode-icon {
+    font-size: 1.5rem; /* bigger icon */
+    font-weight: bold;
+    color: white; /* white icon */
+    background: none; /* remove background */
+    padding: 0; /* remove padding */
+    border-radius: 0; /* no rounded corners */
+    box-shadow: none; /* remove shadow box */
+    transition: transform 0.2s ease;
+}
+
+.mode-icon:hover {
+    transform: scale(1.1); /* small pop effect */
+}

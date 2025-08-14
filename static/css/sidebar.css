@@ -1,0 +1,125 @@
+/* Sidebar Gradient Background */
+.sidebar {
+  background: linear-gradient(180deg, #1e3a8a, #2563eb, #3b82f6);
+  color: #fff;
+}
+
+/* Sidebar Links Text Style */
+.sidebar .naval {
+  color: #fff !important; /* white text always */
+  font-weight: 500;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* On hover: match fav icon gradient */
+.sidebar .naval:hover {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #fff !important;
+}
+
+/* Sidebar Icons (Home, Go Back, Logout, etc.) */
+.sidebar .naval i {
+  font-size: 1.2rem; /* bigger size */
+  font-weight: bold; /* thicker */
+  padding: 6px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); /* same as welcome btn */
+  color: #fff;
+  margin-right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  box-shadow: 0 4px 8px rgba(30, 64, 175, 0.18);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.sidebar .naval:hover i {
+  transform: scale(1.1);
+  background: linear-gradient(135deg, #2563eb, #1e3a8a); /* darker on hover */
+}
+
+.sidebar .dropdown-menu {
+  background: #1e3a8a;
+  border: none;
+}
+.sidebar .dropdown-item {
+  color: #cbd5e1;
+}
+.sidebar .dropdown-item:hover {
+  background: #2563eb;
+  color: #fff;
+}
+
+/* Welcome Button */
+.welcome-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .5rem 1rem;
+  border-radius: .6rem;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff !important;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  font-weight: 600;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.welcome-btn .icon {
+  font-size: 1.25rem;
+}
+.welcome-btn .text {
+  font-size: 1rem;
+}
+
+/* Welcome Button Hover Change to Black */
+.welcome-btn:hover {
+  background: black !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Sidebar Toggle Button - Bigger & Gradient */
+.sidebar-toggle-btn {
+  position: absolute;
+  top: 50%;
+  right: -22px;
+  transform: translateY(-50%);
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  z-index: 10;
+  font-size: 1.5rem;
+}
+.sidebar-toggle-btn:hover {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* Collapsed Sidebar */
+.sidebar-collapsed {
+  width: 70px !important;
+}
+.sidebar-collapsed .naval {
+  font-size: 0;
+}
+.sidebar-collapsed .naval i {
+  font-size: 1.2rem;
+}
+.sidebar-collapsed .welcome-btn .text {
+  display: none;
+}

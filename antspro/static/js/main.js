@@ -1,9 +1,12 @@
+// Dark/Light Mode Toggle Script: 
+// Detects system preference or saved theme, applies it on page load, 
+// and updates theme + icon dynamically when the toggle button is clicked.
 document.addEventListener('DOMContentLoaded', function () {
     const toggleBtn = document.getElementById('darkModeToggle');
     const icon = document.getElementById('darkModeIcon');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-    // Check saved theme or system preference
+    // Load saved theme or system default
     const currentTheme = localStorage.getItem('theme') || (prefersDark ? 'dark' : 'light');
     setTheme(currentTheme);
 
@@ -15,17 +18,16 @@ document.addEventListener('DOMContentLoaded', function () {
     function setTheme(theme) {
         if (theme === 'dark') {
             document.body.classList.add('dark-mode');
-            icon.classList.remove('bi-moon-fill');
-            icon.classList.add('bi-sun-fill');
+            icon.classList.remove('fa-sun');
+            icon.classList.add('fa-moon');
         } else {
             document.body.classList.remove('dark-mode');
-            icon.classList.remove('bi-sun-fill');
-            icon.classList.add('bi-moon-fill');
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
         }
         localStorage.setItem('theme', theme);
     }
 });
-
 
 // 10 minutes = 600 seconds
 let countdownTime = 600;
@@ -48,3 +50,20 @@ function updateCountdown() {
 
 const timer = setInterval(updateCountdown, 1000);
 updateCountdown();
+
+// Handles "Scroll to Top" button visibility and smooth scrolling behavior
+const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+// Show/hide button on scroll
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 100) {
+        scrollTopBtn.classList.add("show");
+    } else {
+        scrollTopBtn.classList.remove("show");
+    }
+});
+
+// Smooth scroll to top
+scrollTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});

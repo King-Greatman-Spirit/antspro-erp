@@ -3,6 +3,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from .models import Employee
 from .forms import EmployeeForm
+from accounts.models import User
 
 # Flexible role-based check
 def role_required(*roles):
@@ -37,3 +38,11 @@ def employee_create(request):
 def employee_detail(request, pk):
     employee = get_object_or_404(Employee, pk=pk)
     return render(request, 'employees/employee_detail.html', {'employee': employee})
+
+@login_required
+def hr_dashboard(request):
+    # employees = User.objects.filter(role=User.Role.STAFF).order_by('id')
+    employees = User.objects.all().order_by('id')  # Fetch everyone
+    return render(request, 'hr/dashboard.html', {'employees': employees})
+
+
